@@ -196,6 +196,7 @@ details .inner{padding:0 18px 18px}
           <label class="f s3" data-req="bn"><span>กองพัน (พัน.) <span class="req">*</span></span><input type="text" inputmode="numeric" data-k="bn" placeholder="เช่น ๔"></label>
           <label class="f s3" data-req="co"><span>กองร้อย (ร้อย.) <span class="req">*</span></span><input type="text" inputmode="numeric" data-k="co" placeholder="เช่น ๑"></label>
           <label class="f s6">วันที่บันทึก<input type="text" data-k="recDate" placeholder="เช่น ๑๔ ก.ค. ๖๙"></label>
+          <label class="f s6">ตำแหน่งใต้ลายเซ็น (กรอกเองได้ เว้นว่างจะใช้ตำแหน่ง/ร้อย./พัน. ด้านบน)<input type="text" data-k="posManual" placeholder="เช่น ผบ.หมู่ ๒ มว.๑ ร้อย.๑ พัน.๔"></label>
           <div class="s6"><div class="upl"><div class="sbox" id="sigBox">ลายเซ็น</div><div>
             <button type="button" id="btnSig">อัปโหลดลายเซ็น</button> <button type="button" class="rm" id="rmSig" hidden>ลบ</button>
             <p class="hint" style="margin:8px 0 0">รูปลายเซ็นบนกระดาษขาว ระบบลบพื้นหลังขาวให้</p></div></div>
@@ -216,7 +217,7 @@ details .inner{padding:0 18px 18px}
           <label class="f s3 half">กลุ่มเลือด<select data-k="blood"><option value="">เลือก</option><option>เอ</option><option>บี</option><option>โอ</option><option>เอบี</option></select></label>
           <label class="f s12">ตำหนิแผลเป็น<input type="text" data-k="scar" placeholder="เช่น แผลเป็น แขนขวาท่อนล่าง"></label>
           <label class="f s12">สถานที่เกิด (ตามทะเบียนบ้าน)<input type="text" data-k="birthPlace" placeholder="เช่น ๙๗ ม.๖ ต.ท่าก๊อ อ.แม่สรวย จ.เชียงราย ๕๗๑๘๐"></label>
-          <label class="f s6">เบอร์โทรศัพท์<input type="text" inputmode="tel" data-k="phone" placeholder="เช่น ๐๙๕-๖๘๐๒๕๔๗"></label>
+          <label class="f s6">เบอร์โทรศัพท์<input type="text" inputmode="tel" data-phone data-k="phone" placeholder="เช่น ๐๙๕๖๘๐๒๕๔๗"></label>
           <label class="f s6">อีเมล<input type="text" inputmode="email" data-k="email" data-raw placeholder="name@gmail.com"></label>
         </div>
       </section>
@@ -36545,6 +36546,16 @@ while (n === a[++i] && n === a[++i] && n === a[++i] && n === a[++i] && n === a[+
 const TH_DIGITS = '๐๑๒๓๔๕๖๗๘๙';
 const toThai = (s) => String(s == null ? '' : s).replace(/[0-9]/g, (d) => TH_DIGITS[d]);
 const toArabic = (s) => String(s == null ? '' : s).replace(/[๐-๙]/g, (d) => TH_DIGITS.indexOf(d));
+/* เบอร์โทร: พิมพ์แค่ตัวเลข ระบบใส่ขีดให้เป็นรูปแบบ xxx-xxxxxxx */
+function formatPhone(s) {
+  const d = toArabic(s).replace(/[^0-9]/g, '').slice(0, 10);
+  return toThai(d.length > 3 ? d.slice(0, 3) + '-' + d.slice(3) : d);
+}
+/* เงินเดือน: ใส่ , ให้อัตโนมัติทุกหลักพัน */
+function formatMoney(s) {
+  const d = toArabic(s).replace(/[^0-9]/g, '');
+  return d ? toThai(d.replace(/\B(?=(\d{3})+(?!\d))/g, ',')) : '';
+}
 const MONTHS_SHORT = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
 const MONTHS_FULL = ['มกราคม', 'กุมภาพันธ์', 'มีนาคม', 'เมษายน', 'พฤษภาคม', 'มิถุนายน', 'กรกฎาคม', 'สิงหาคม', 'กันยายน', 'ตุลาคม', 'พฤศจิกายน', 'ธันวาคม'];
 
@@ -36582,7 +36593,7 @@ function emptyData() {
     prefix: 'นนร.', first: '', last: '', stuId: '', cid: '', year: '', lineage: '',
     grade: '', salary: '', position: '', bn: '', co: '', recDate: todayThai(),
     bDay: '', bMonth: '', bYear: '', age: '', height: '', weight: '', blood: '', scar: '',
-    birthPlace: '', phone: '', email: '',
+    birthPlace: '', phone: '', email: '', posManual: '',
     mil1: '', mil2: '', course1: '', course2: '', skill1: '', skill2: '',
     deaths: [], fName: '', fJob: '', fAddr: '', mName: '', mJob: '', mAddr: '', sameAddr: false,
     health: ['none'], healthText: '',
@@ -36626,7 +36637,8 @@ function vm(d) {
   const mIdx = d.bMonth === '' || d.bMonth == null ? -1 : parseInt(d.bMonth, 10);
   const bShort = bd && mIdx >= 0 && by ? bd + '/' + toThai(mIdx + 1) + '/' + by : '';
   const bLong = bd && mIdx >= 0 && by ? bd + ' ' + MONTHS_SHORT[mIdx] + ' ' + by : '';
-  const posFull = [T(d.position), T(d.co) ? 'ร้อย.' + T(d.co) : '', T(d.bn) ? 'พัน.' + T(d.bn) : ''].filter(Boolean).join(' ');
+  const posAuto = [T(d.position), T(d.co) ? 'ร้อย.' + T(d.co) : '', T(d.bn) ? 'พัน.' + T(d.bn) : ''].filter(Boolean).join(' ');
+  const posFull = (d.posManual || '').trim() ? T(d.posManual) : posAuto;
   const mAddr = d.sameAddr ? d.fAddr : d.mAddr;
   const dead = d.deaths || [];
   const hl = d.health || [];
@@ -36634,15 +36646,15 @@ function vm(d) {
     name, prefix, prefixName: [prefix, name].filter(Boolean).join(' '), rankFull,
     rankName: [rankFull, name].filter(Boolean).join(' '),
     stuId: T(d.stuId), cid: formatCid(d.cid), posYear: prefix + (T(d.year) ? 'ชั้นปีที่ ' + T(d.year) : ''),
-    grade: T(d.grade), salary: T(d.salary), lineage, bShort, bLong, age: T(d.age),
+    grade: T(d.grade), salary: T(formatMoney(d.salary)), lineage, bShort, bLong, age: T(d.age),
     height: T(d.height), weight: T(d.weight), blood: T(d.blood), scar: T(d.scar),
-    birthPlace: T(d.birthPlace), phone: T(d.phone), email: (d.email || '').trim(),
+    birthPlace: T(d.birthPlace), phone: T(formatPhone(d.phone)), email: (d.email || '').trim(),
     mil1: T(d.mil1), mil2: T(d.mil2), course1: T(d.course1), course2: T(d.course2), skill1: T(d.skill1), skill2: T(d.skill2),
     fDead: dead.includes('father'), mDead: dead.includes('mother'),
     fName: T(d.fName), fJob: T(d.fJob), fAddr: T(d.fAddr), mName: T(d.mName), mJob: T(d.mJob), mAddr: T(mAddr),
     hNone: hl.includes('none'), hDisease: hl.includes('disease'), hOther: hl.includes('other'), hText: T(d.healthText),
     posFull, recDate: T(d.recDate), photo: d.photo, sig: d.sig,
-    cmd: [1, 2, 3, 4].map((i) => ({ rank: T(d['c' + i + 'r']), pos: T(d['c' + i + 'p']), tel: T(d['c' + i + 't']) })),
+    cmd: [1, 2, 3, 4].map((i) => ({ rank: T(d['c' + i + 'r']), pos: T(d['c' + i + 'p']), tel: T(formatPhone(d['c' + i + 't'])) })),
   };
 }
 
@@ -37387,6 +37399,22 @@ async function importDocxFile(file) {
 }
 
 /* ===== app.js ===== */
+/* จัดรูปแบบค่าในช่องกรอก แล้ววาง cursor ให้อยู่ตำแหน่งเดิม (นับจากจำนวนตัวเลข) */
+function fmtKeepCaret(el, fmt) {
+  const pos = el.selectionStart == null ? el.value.length : el.selectionStart;
+  const before = toArabic(el.value.slice(0, pos)).replace(/[^0-9]/g, '').length;
+  const out = fmt(el.value);
+  el.value = out;
+  let np = 0, count = 0;
+  if (before > 0) {
+    np = out.length;
+    for (let i = 0; i < out.length; i++) {
+      if (/[๐-๙0-9]/.test(out[i])) count++;
+      if (count === before) { np = i + 1; break; }
+    }
+  }
+  try { el.setSelectionRange(np, np); } catch (x) {}
+}
 (function () {
   const $ = (s, r) => (r || document).querySelector(s);
   const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
@@ -37443,7 +37471,7 @@ async function importDocxFile(file) {
     const d = document.createElement('div'); d.className = 'cm g';
     d.innerHTML = '<label class="f s5">' + toThai(i) + '. ยศ/ชื่อ – สกุล<input type="text" data-k="c' + i + 'r"></label>' +
       '<label class="f s4">ตำแหน่ง<input type="text" data-k="c' + i + 'p"></label>' +
-      '<label class="f s3">เบอร์โทรศัพท์<input type="text" inputmode="tel" data-k="c' + i + 't"></label>';
+      '<label class="f s3">เบอร์โทรศัพท์<input type="text" inputmode="tel" data-phone data-k="c' + i + 't"></label>';
     cmdList.appendChild(d);
   }
 
@@ -37467,7 +37495,9 @@ async function importDocxFile(file) {
     if (!el.matches || !el.matches('[data-k]')) return;
     if (composing) return;
     const k = el.dataset.k;
-    if (el.tagName === 'INPUT' && el.type === 'text' && el.dataset.raw === undefined) {
+    if (el.tagName === 'INPUT' && el.hasAttribute('data-phone')) fmtKeepCaret(el, formatPhone);
+    else if (el.tagName === 'INPUT' && el.hasAttribute('data-num')) fmtKeepCaret(el, formatMoney);
+    else if (el.tagName === 'INPUT' && el.type === 'text' && el.dataset.raw === undefined) {
       if (el.hasAttribute('data-cid')) el.value = formatCid(el.value);
       else if (/[0-9]/.test(el.value)) {
         const s = el.selectionStart, en = el.selectionEnd;
