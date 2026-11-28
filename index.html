@@ -140,13 +140,13 @@ details .inner{padding:0 18px 18px}
 .ln.lwrap .lb{margin-right:6px}.ln.lwrap .lv{display:inline;border:none;padding:0;white-space:normal;overflow:visible}
 .b1{left:18px;top:450px;width:382px;height:407px}
 .b2{left:407px;top:450px;width:486px;height:407px}
-.b3{left:18px;top:866px;width:382px;height:416px}
+.b3{left:18px;top:866px;width:382px;height:400px}
 .b4{left:407px;top:866px;width:486px;height:400px}
 .b2 .ln{height:27px;font-size:20.5px}
 .b2 .ln.ind1{padding-left:4px}.b2 .ln.ind2{padding-left:40px}
 .b2 .fam{height:27px;display:flex;align-items:center;white-space:nowrap;font-size:20px}
 .b2 .addr{font-size:20.5px;padding-top:4px;line-height:1.35;border-bottom:1.2px dotted #333;height:60px}
-.b3 .ln{height:25px;font-size:20px}
+.b3 .ln{height:29px;font-size:20.5px}
 .b4 .hd2{font-weight:700;font-size:20.5px;height:28px;display:flex;align-items:center}
 .b4 .hd2 .fx{font-weight:400;margin-left:16px}
 .b4 .ln{height:28.6px;font-size:20.5px}
@@ -36654,7 +36654,7 @@ function vm(d) {
     fName: T(d.fName), fJob: T(d.fJob), fAddr: T(d.fAddr), mName: T(d.mName), mJob: T(d.mJob), mAddr: T(mAddr),
     hNone: hl.includes('none'), hDisease: hl.includes('disease'), hOther: hl.includes('other'), hText: T(d.healthText),
     posFull, recDate: T(d.recDate), photo: d.photo, sig: d.sig,
-    cmd: [1, 2, 3, 4, 5].map((i) => ({ rank: T(d['c' + i + 'r']), pos: T(d['c' + i + 'p']), tel: T(formatPhone(d['c' + i + 't'])) })),
+    cmd: [1, 2, 3, 4].map((i) => ({ rank: T(d['c' + i + 'r']), pos: T(d['c' + i + 'p']), tel: T(formatPhone(d['c' + i + 't'])) })),
   };
 }
 
@@ -36933,13 +36933,13 @@ const DOC_CSS = `
 .ln.lwrap .lb{margin-right:6px}.ln.lwrap .lv{display:inline;border:none;padding:0;white-space:normal;overflow:visible}
 .b1{left:18px;top:450px;width:382px;height:407px}
 .b2{left:407px;top:450px;width:486px;height:407px}
-.b3{left:18px;top:866px;width:382px;height:416px}
+.b3{left:18px;top:866px;width:382px;height:400px}
 .b4{left:407px;top:866px;width:486px;height:400px}
 .b2 .ln{height:27px;font-size:20.5px}
 .b2 .ln.ind1{padding-left:4px}.b2 .ln.ind2{padding-left:40px}
 .b2 .fam{height:27px;display:flex;align-items:center;white-space:nowrap;font-size:20px}
 .b2 .addr{font-size:20.5px;padding-top:4px;line-height:1.35;border-bottom:1.2px dotted #333;height:60px}
-.b3 .ln{height:25px;font-size:20px}
+.b3 .ln{height:29px;font-size:20.5px}
 .b4 .hd2{font-weight:700;font-size:20.5px;height:28px;display:flex;align-items:center}
 .b4 .hd2 .fx{font-weight:400;margin-left:16px}
 .b4 .ln{height:28.6px;font-size:20.5px}
@@ -37205,7 +37205,7 @@ async function buildDocx(d) {
   // ผบ.ชา
   const boxCmd = [headP('ผบ.ชา ตามลำดับชั้น', 28, true, 340)];
   m.cmd.forEach((c, i) => {
-    boxCmd.push(dotLine(toThai(i + 1) + '. ยศ/ชื่อ – สกุล', c.rank, wB1, { size: 26, line: 290 }), dotLine('ตำแหน่ง', c.pos, wB1, { size: 26, line: 290 }), dotLine('เบอร์โทรศัพท์', c.tel, wB1, { size: 26, line: 290 }));
+    boxCmd.push(dotLine(toThai(i + 1) + '. ยศ/ชื่อ – สกุล', c.rank, wB1, { size: 26 }), dotLine('ตำแหน่ง', c.pos, wB1, { size: 26 }), dotLine('เบอร์โทรศัพท์', c.tel, wB1, { size: 26 }));
   });
   const boxOther = [
     headP('ข้อมูลอื่นๆ', 28, true, 340),
@@ -37358,7 +37358,7 @@ async function importDocxFile(file) {
   const iC = firstIdx(/ผบ\.ชา/);
   if (iC >= 0) {
     let n = 0;
-    for (let i = iC + 1; i < L.length && n < 5; i++) {
+    for (let i = iC + 1; i < L.length && n < 4; i++) {
       const mm = L[i].match(/^[๑-๔1-4]\.\s*ยศ\/ชื่อ\s*[–-]\s*สกุล\s*(.*)$/);
       if (!mm) continue;
       n++;
@@ -37467,7 +37467,7 @@ function fmtKeepCaret(el, fmt) {
 
   /* ผู้บังคับบัญชา */
   const cmdList = $('#cmdList');
-  for (let i = 1; i <= 5; i++) {
+  for (let i = 1; i <= 4; i++) {
     const d = document.createElement('div'); d.className = 'cm g';
     d.innerHTML = '<label class="f s5">' + toThai(i) + '. ยศ/ชื่อ – สกุล<input type="text" data-k="c' + i + 'r"></label>' +
       '<label class="f s4">ตำแหน่ง<input type="text" data-k="c' + i + 'p"></label>' +
