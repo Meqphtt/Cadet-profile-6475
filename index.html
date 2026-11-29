@@ -88,6 +88,7 @@ details .inner{padding:0 18px 18px}
 .pg *{box-sizing:border-box}
 .pg b{font-weight:700}
 .pg .blank{display:inline-block;border-bottom:1.3px dotted #333;height:.7em;vertical-align:baseline;margin:0 2px}
+.pg .blank.nol{border-bottom:none}
 .pg .cb{display:inline-block;position:relative;width:14px;height:14px;border:1.3px solid #000;margin:0 6px 0 2px;vertical-align:-2px}
 .p1title{position:absolute;left:0;right:0;top:44px;text-align:center;font-weight:700;font-size:calc(var(--dfs,21px)*1.12)}
 .p1photo{position:absolute;left:797px;top:22px;width:98px;height:125px;border:1.3px dashed #000;background:#fff;z-index:2;display:flex;align-items:center;justify-content:center;text-align:center;font-size:17px;color:#777;overflow:hidden}
@@ -97,6 +98,7 @@ details .inner{padding:0 18px 18px}
 .tb{border-top:1.2px dotted #000;border-left:1.2px dotted #000}
 .tb .r{display:flex;min-height:25px}
 .tb .c{border-right:1.2px dotted #000;border-bottom:1.2px dotted #000;padding:1px 5px 0;display:flex;align-items:center;min-width:0;overflow:hidden}
+.tb .r.nw .ct{white-space:nowrap}
 .tb .c .ct{display:block;white-space:pre-wrap;min-width:0;width:100%}
 .tb .c[style*='text-align:center'] .ct{text-align:center}
 .tb .c[style*='text-align:right'] .ct{text-align:right}
@@ -36661,6 +36663,7 @@ function vm(d) {
 /* ===== โครงตารางหน้า ๑ (พิกัดอ้างอิงจากภาพต้นฉบับกว้าง 910 หน่วย) ===== */
 const B = (t) => ({ b: t });
 const V = (v, min) => ({ v: v || '', min: min || 60 });
+const VN = (v, min) => ({ v: v || '', min: min || 60, nl: true });
 const CB = (on, label) => ({ cb: !!on, label });
 const IMG = (key, w, h) => ({ img: key, w, h });
 const P1_X0 = 38, P1_W = 857;
@@ -36683,17 +36686,17 @@ function page1RowsRaw(m) {
     { cells: [c(full, ['วัน/เดือน/ปี เกิด ', V(m.bShort, 70), ' อายุ  ', V(m.age, 22), ' ปี ส่วนสูง ', V(m.height, 28), '  ซม. น้ำหนัก ', V(m.weight, 22), ' กก. กลุ่มเลือด ', V(m.blood, 22), ' ตำหนิแผลเป็น  ', V(m.scar, 110)])] },
     { cells: [c(full, ['สถานที่เกิด (ตามทะเบียนบ้าน)   ', V(m.birthPlace, 120), '  เบอร์โทรศัพท์  ', V(m.phone, 80)])] },
     { cells: [c(188, [B('๒.  การศึกษา')]), c(full, ['สำเร็จการศึกษา    –'])] },
-    { cells: [c(90), c(320, ['– หลักสูตรทางทหาร รุ่น/ปี']), c(full, ['๑. ', V(m.mil1, 100)])] },
-    { cells: [c(90), c(320), c(full, ['๒. ', V(m.mil2, 100)])] },
-    { cells: [c(90), c(320, ['– หลักสูตรพิเศษ อื่นๆ']), c(full, ['๑. ', V(m.course1, 100)])] },
-    { cells: [c(90), c(320), c(full, ['๒. ', V(m.course2, 100)])] },
-    { cells: [c(190, [B('๓.  ครอบครัว')]), c(322, [CB(m.fDead, 'บิดาถึงแก่กรรม')]), c(478, [CB(m.mDead, 'มารดาถึงแก่กรรม')]), c(550, [CB(true, 'โสด')]), c(640, [CB(false, 'สมรส')]), c(735, [CB(false, 'หย่าร้าง')]), c(full, [CB(false, 'ภรรยาถึงแก่กรรม')])] },
-    { cells: [c(65), c(160, ['– บิดาชื่อ']), c(340, [V(m.fName, 120)]), c(480, ['อาชีพ ', V(m.fJob, 50)]), c(full, ['ที่อยู่ ', V(m.fAddr, 200)])] },
-    { cells: [c(65), c(160, ['– มารดาชื่อ']), c(340, [V(m.mName, 120)]), c(480, ['อาชีพ ', V(m.mJob, 50)]), c(full, ['ที่อยู่ ', V(m.mAddr, 200)])] },
-    { cells: [c(65), c(160, ['– ภรรยาชื่อ']), c(340, ['–']), c(480, ['อาชีพ     –']), c(full, ['ที่อยู่      –'])] },
-    { cells: [c(62), c(245, ['– บุตร/ธิดา จำนวน  –  คน']), c(480, ['๑. –']), c(712, ['ว.ด.ป./เกิด –']), c(full, ['อาชีพ  –'])] },
-    { cells: [c(62), c(245), c(480, ['๒. –']), c(712, ['ว.ด.ป./เกิด –']), c(full, ['อาชีพ  –'])] },
-    { cells: [c(250, [B('๔.  สถานที่พักอาศัยปัจจุบัน')]), c(full, ['โรงเรียนนายร้อยพระจุลจอมเกล้า ๙๙ ถ.สุวรรณศร ต.พรหมณี อ.เมืองนครนายก จ.นครนายก ๒๖๐๐๑'])] },
+    { nw: true, h: 25, cells: [c(90), c(320, ['– หลักสูตรทางทหาร รุ่น/ปี']), c(full, ['๑. ', VN(m.mil1, 100)])] },
+    { h: 25, cells: [c(90), c(320), c(full, ['๒. ', VN(m.mil2, 100)])] },
+    { nw: true, h: 25, cells: [c(90), c(320, ['– หลักสูตรพิเศษ อื่นๆ']), c(full, ['๑. ', VN(m.course1, 100)])] },
+    { h: 25, cells: [c(90), c(320), c(full, ['๒. ', VN(m.course2, 100)])] },
+    { cells: [c(190, [B('๓.  ครอบครัว')]), c(320, [CB(m.fDead, 'บิดาถึงแก่กรรม')]), c(479, [CB(m.mDead, 'มารดาถึงแก่กรรม')]), c(554, [CB(true, 'โสด')]), c(637, [CB(false, 'สมรส')]), c(full, [CB(false, 'หย่าร้าง'), '\u00a0\u00a0\u00a0', CB(false, 'ภรรยาถึงแก่กรรม')])] },
+    { cells: [c(60), c(158, ['– บิดาชื่อ']), c(353, [V(m.fName, 120)]), c(504, ['อาชีพ ', V(m.fJob, 50)]), c(full, ['ที่อยู่ ', V(m.fAddr, 200)])] },
+    { cells: [c(60), c(158, ['– มารดาชื่อ']), c(353, [V(m.mName, 120)]), c(504, ['อาชีพ ', V(m.mJob, 50)]), c(full, ['ที่อยู่ ', V(m.mAddr, 200)])] },
+    { cells: [c(60), c(158, ['– ภรรยาชื่อ']), c(353, ['–']), c(504, ['อาชีพ     –']), c(full, ['ที่อยู่      –'])] },
+    { nw: true, cells: [c(60), c(244, ['– บุตร/ธิดา จำนวน  –  คน']), c(504, ['๑. –']), c(710, ['ว.ด.ป./เกิด –']), c(full, ['อาชีพ  –'])] },
+    { nw: true, cells: [c(60), c(244), c(504, ['๒. –']), c(710, ['ว.ด.ป./เกิด –']), c(full, ['อาชีพ  –'])] },
+    { cells: [c(244, [B('๔.  สถานที่พักอาศัยปัจจุบัน')]), c(full, ['โรงเรียนนายร้อยพระจุลจอมเกล้า ๙๙ ถ.สุวรรณศร ต.พรหมณี อ.เมืองนครนายก จ.นครนายก ๒๖๐๐๑'])] },
     { cells: [c(210, [B('๕.  สุขภาพ')]), c(345, [CB(m.hDisease, 'โรคประจำตัว')]), c(558, [CB(m.hNone, 'ไม่มีโรคประจำตัว')]), c(full, [CB(m.hOther, 'อื่น ๆ ระบุ '), V(m.hText, 120)])] },
     { cells: [c(297, [B('๖.  ความสามารถพิเศษ')]), c(595, ['๑. ', V(m.skill1, 80)]), c(full, ['๒. ', V(m.skill2, 80)])] },
     { cells: [c(320, [B('๗. ความประพฤติและการทำงาน')]), c(full)] },
@@ -36787,7 +36790,7 @@ const cbHTML = (on) => '<i class="cb">' + (on ? CHECK_SVG : '') + '</i>';
 function segHTML(seg, m) {
   if (typeof seg === 'string') return esc(seg);
   if (seg.b != null) return '<b>' + esc(seg.b) + '</b>';
-  if (seg.v !== undefined) return seg.v ? '<span class="val">' + esc(seg.v) + '</span>' : '<span class="blank" style="min-width:' + seg.min + 'px"></span>';
+  if (seg.v !== undefined) return seg.v ? '<span class="val">' + esc(seg.v) + '</span>' : '<span class="blank' + (seg.nl ? ' nol' : '') + '" style="min-width:' + seg.min + 'px"></span>';
   if (seg.cb !== undefined) return cbHTML(seg.cb) + esc(seg.label);
   if (seg.img) {
     const src = m[seg.img];
@@ -36799,7 +36802,7 @@ function segHTML(seg, m) {
 function rowsHTML(rows, x0, W, m, cls) {
   let out = '<div class="tb ' + (cls || '') + '">';
   rows.forEach((r) => {
-    out += '<div class="r"' + (r.h ? ' style="min-height:' + r.h + 'px"' : '') + '>';
+    out += '<div class="r' + (r.nw ? ' nw' : '') + '"' + (r.h ? ' style="min-height:' + r.h + 'px"' : '') + '>';
     let prev = x0;
     r.cells.forEach((c) => {
       const w = ((c.x - prev) / W) * 100;
@@ -36881,6 +36884,7 @@ const DOC_CSS = `
 .pg *{box-sizing:border-box}
 .pg b{font-weight:700}
 .pg .blank{display:inline-block;border-bottom:1.3px dotted #333;height:.7em;vertical-align:baseline;margin:0 2px}
+.pg .blank.nol{border-bottom:none}
 .pg .cb{display:inline-block;position:relative;width:14px;height:14px;border:1.3px solid #000;margin:0 6px 0 2px;vertical-align:-2px}
 .p1title{position:absolute;left:0;right:0;top:44px;text-align:center;font-weight:700;font-size:calc(var(--dfs,21px)*1.12)}
 .p1photo{position:absolute;left:797px;top:22px;width:98px;height:125px;border:1.3px dashed #000;background:#fff;z-index:2;display:flex;align-items:center;justify-content:center;text-align:center;font-size:17px;color:#777;overflow:hidden}
@@ -36890,6 +36894,7 @@ const DOC_CSS = `
 .tb{border-top:1.2px dotted #000;border-left:1.2px dotted #000}
 .tb .r{display:flex;min-height:25px}
 .tb .c{border-right:1.2px dotted #000;border-bottom:1.2px dotted #000;padding:1px 5px 0;display:flex;align-items:center;min-width:0;overflow:hidden}
+.tb .r.nw .ct{white-space:nowrap}
 .tb .c .ct{display:block;white-space:pre-wrap;min-width:0;width:100%}
 .tb .c[style*='text-align:center'] .ct{text-align:center}
 .tb .c[style*='text-align:right'] .ct{text-align:right}
