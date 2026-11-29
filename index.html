@@ -94,18 +94,18 @@ details .inner{padding:0 18px 18px}
 .p1flow{position:absolute;left:38px;top:121px;width:857px}
 .p1tb{width:857px}
 .sigtb{width:857px;margin-top:24px}
-.tb{border-top:1.2px dashed #000;border-left:1.2px dashed #000}
+.tb{border-top:1.2px dotted #000;border-left:1.2px dotted #000}
 .tb .r{display:flex;min-height:25px}
-.tb .c{border-right:1.2px dashed #000;border-bottom:1.2px dashed #000;padding:1px 5px 0;display:flex;align-items:center;min-width:0;overflow:hidden}
+.tb .c{border-right:1.2px dotted #000;border-bottom:1.2px dotted #000;padding:1px 5px 0;display:flex;align-items:center;min-width:0;overflow:hidden}
 .tb .c .ct{display:block;white-space:pre-wrap;min-width:0;width:100%}
 .tb .c[style*='text-align:center'] .ct{text-align:center}
 .tb .c[style*='text-align:right'] .ct{text-align:right}
 .tb .c.nb{border-right:none}
 .sigtb{border:none}
 .sigtb .c.none{border:none}
-.sigtb .r:first-child .c{border-top:1.2px dashed #000}
-.sigtb .r .c:nth-child(2){border-left:1.2px dashed #000}
-.sigtb .r:first-child .c:first-child{border-left:1.2px dashed #000}
+.sigtb .r:first-child .c{border-top:1.2px dotted #000}
+.sigtb .r .c:nth-child(2){border-left:1.2px dotted #000}
+.sigtb .r:first-child .c:first-child{border-left:1.2px dotted #000}
 .sigtb .c .sigimg{height:auto;vertical-align:middle;margin-left:6px;mix-blend-mode:multiply}
 .p1tb .c:first-child{}
 /* หน้า ๒ */
@@ -36887,18 +36887,18 @@ const DOC_CSS = `
 .p1flow{position:absolute;left:38px;top:121px;width:857px}
 .p1tb{width:857px}
 .sigtb{width:857px;margin-top:24px}
-.tb{border-top:1.2px dashed #000;border-left:1.2px dashed #000}
+.tb{border-top:1.2px dotted #000;border-left:1.2px dotted #000}
 .tb .r{display:flex;min-height:25px}
-.tb .c{border-right:1.2px dashed #000;border-bottom:1.2px dashed #000;padding:1px 5px 0;display:flex;align-items:center;min-width:0;overflow:hidden}
+.tb .c{border-right:1.2px dotted #000;border-bottom:1.2px dotted #000;padding:1px 5px 0;display:flex;align-items:center;min-width:0;overflow:hidden}
 .tb .c .ct{display:block;white-space:pre-wrap;min-width:0;width:100%}
 .tb .c[style*='text-align:center'] .ct{text-align:center}
 .tb .c[style*='text-align:right'] .ct{text-align:right}
 .tb .c.nb{border-right:none}
 .sigtb{border:none}
 .sigtb .c.none{border:none}
-.sigtb .r:first-child .c{border-top:1.2px dashed #000}
-.sigtb .r .c:nth-child(2){border-left:1.2px dashed #000}
-.sigtb .r:first-child .c:first-child{border-left:1.2px dashed #000}
+.sigtb .r:first-child .c{border-top:1.2px dotted #000}
+.sigtb .r .c:nth-child(2){border-left:1.2px dotted #000}
+.sigtb .r:first-child .c:first-child{border-left:1.2px dotted #000}
 .sigtb .c .sigimg{height:auto;vertical-align:middle;margin-left:6px;mix-blend-mode:multiply}
 .p1tb .c:first-child{}
 /* หน้า ๒ */
@@ -37014,7 +37014,7 @@ function placeholderPng(w, h, text) {
 async function buildDocx(d) {
   const D = docx;
   const m = vm(d);
-  const dashed = { style: D.BorderStyle.DASHED, size: 4, color: '000000' };
+  const dashed = { style: D.BorderStyle.DOTTED, size: 4, color: '000000' };
   const noB = { style: D.BorderStyle.NONE, size: 0, color: 'FFFFFF' };
   const solid = { style: D.BorderStyle.SINGLE, size: 12, color: '000000' };
 
